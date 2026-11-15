@@ -86,7 +86,7 @@ export function Footer() {
                         &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        Built with Next.js · Tailwind · Framer Motion
+                        Updated 15 November 2026
                     </p>
                 </div>
             </Container>

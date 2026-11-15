@@ -17,6 +17,11 @@ const categoryConfig: Record<
     keyof typeof skills,
     { title: string; icon: typeof Code2; accent: string }
 > = {
+    optimization: {
+        title: "Optimization & Decision Science",
+        icon: Brain,
+        accent: "from-primary/15 to-primary/5 border-primary/30",
+    },
     securityNetworking: {
         title: "Security & Networking",
         icon: ShieldCheck,

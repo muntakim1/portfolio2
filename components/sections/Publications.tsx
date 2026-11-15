@@ -220,7 +220,7 @@ function PublicationItem({ pub, index }: { pub: Pub; index: number }) {
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                             >
-                                View paper
+                                {pub.url.includes("github.com") ? "View research code" : "View paper"}
                                 <ExternalLink className="h-3 w-3" />
                             </a>
                         )}

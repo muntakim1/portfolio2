@@ -34,8 +34,8 @@ export function ProfileFit() {
                         A profile built for two paths
                     </h2>
                     <p className="mx-auto max-w-2xl text-muted-foreground">
-                        Equally credentialed for doctoral research and senior
-                        industry roles — with concrete evidence for both.
+                        Research experience and industry delivery for doctoral
+                        opportunities and senior AI roles.
                     </p>
                     <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary">
                         <Calendar className="h-3.5 w-3.5" />

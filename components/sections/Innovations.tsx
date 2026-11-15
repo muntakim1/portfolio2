@@ -25,12 +25,12 @@ export function Innovations() {
                         Latest Innovations
                     </h2>
                     <p className="mx-auto max-w-2xl text-muted-foreground">
-                        Public research-software overviews, filed IP, and quantum-safe
+                        Research software, applied AI, and quantum-safe
                         systems work now anchoring the research portfolio.
                     </p>
                 </motion.div>
 
-                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {innovations.map((item, index) => {
                         const Icon = icons[index] ?? Network;
 
@@ -93,7 +93,7 @@ export function Innovations() {
                                         rel="noreferrer"
                                         className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                                     >
-                                        View details
+                                        {item.url.startsWith("mailto:") ? "Request demo / access" : "View details"}
                                         <ExternalLink className="h-3 w-3" />
                                     </a>
                                 )}

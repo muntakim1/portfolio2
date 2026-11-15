@@ -13,16 +13,16 @@ import {
 export const personalInfo = {
     name: "Muntakimur Rahaman",
     shortName: "Muntakim",
-    role: "Researcher × Senior Data Scientist",
+    role: "AI / Technical Lead · Senior Data Scientist · Researcher",
     tagline:
-        "AI-Enabled CPS Security · Privacy-Preserving Monitoring · Quantum-Safe Networks",
-    location: "Cyberjaya, Malaysia",
+        "Applied AI · Operations Research · Quantum-Safe Networks",
+    location: "Cyberjaya / Kuala Lumpur, Malaysia",
     email: "muntakim.cse@gmail.com",
     phone: "+60 17-404 9373",
     orcid: "0009-0000-8368-6578",
     orcidUrl: "https://orcid.org/0009-0000-8368-6578",
     about:
-        "I build reproducible machine-learning software for AI-enabled cyber-physical systems security, privacy-preserving network monitoring, encrypted-traffic intelligence, anomaly and zero-day detection, domain-shift robustness, and drift recovery. As a Graduate Research Assistant at Multimedia University's Faculty of AI and Engineering, my current work spans TrafficMAML, QKD/PQC service-management simulation, quantum-safe O-RAN crypto-agility, and adaptive defence for networked infrastructure. Recent outputs include a published MDPI Computers article, an accepted IEEE TENSYMP paper, manuscripts under review or ready for submission at IEEE TNSM, IEEE WIFS, IEEE Access, and Elsevier Computer Networks, a filed patent, and an ITEX 2026 Gold Medal. In parallel, I bring 5+ years of applied AI/data-science experience building anomaly detection, predictive-maintenance, time-series, geospatial analytics, RAG, and deployable AI systems.",
+        "I build AI systems and reproducible research software for industrial operations, cybersecurity and quantum-safe networks. With 6+ years of industry experience across energy, fintech and enterprise software, I combine production machine learning, cloud data engineering and client-facing technical leadership. I currently serve as AI Lead / Acting Technical Lead at Orbix IT Solution and as a Graduate Research Assistant at Multimedia University, supported by TM R&D. My research spans control-led few-shot traffic classification, QKD service management, safety-constrained reinforcement learning, adversarial bandits and certified swarm optimization. Recent outputs include two published journal articles, an IEEE TENSYMP paper, an ITEX 2026 Gold Medal and ongoing manuscripts in quantum networking and adaptive cyber defence.",
     image: "/images/muntakim.jpg",
     cv: "/Muntakim_CV.pdf",
     socials: [
@@ -50,84 +50,73 @@ export const personalInfo = {
 };
 
 export const profileFit = {
-    availability:
-        "Available from February 2027 (M.Eng.Sc. expected completion) for full-time PhD programs or senior AI/data-science roles.",
-    tracks: [
+    "availability": "Open to PhD opportunities in 2027 and senior AI/data-science conversations. M.Eng.Sc. expected completion: March 2027.",
+    "tracks": [
         {
-            key: "phd",
-            label: "PhD Candidate",
-            tagline: "Ready for doctoral research in AI-enabled CPS security",
-            description:
-                "Trained as a research-track M.Eng.Sc. student in Cybersecurity and Networking with a published first-author journal article, an accepted IEEE paper, manuscripts under review or ready for submission, and a filed patent. Strong fit for PhD work in AI-enabled CPS security, anomaly detection, privacy-preserving monitoring, robust machine learning, and reproducible evaluation.",
-            evidence: [
+            "key": "phd",
+            "label": "Prospective PhD Researcher",
+            "tagline": "Robust learning, adaptive security and quantum-safe networks",
+            "description": "Research-track M.Eng.Sc. candidate with published work in MAKE, Computers and IEEE TENSYMP. I develop reproducible experiments that examine when adaptation helps, when it fails and how decision systems can recover under operational constraints.",
+            "evidence": [
                 {
-                    label: "M.Eng.Sc. by Research · expected February 2027",
-                    detail: "Cybersecurity and Networking · funded GRA supported by Telekom Malaysia",
+                    "label": "M.Eng.Sc. by Research · expected March 2027",
+                    "detail": "Multimedia University · TM R&D-supported Graduate Research Assistant"
                 },
                 {
-                    label: "Journal paper · MDPI Computers (first author)",
-                    detail: "Adaptive and data-efficient encrypted-traffic classification",
+                    "label": "Two published journal articles",
+                    "detail": "MAKE: control-led negative-transfer evaluation · Computers: systematic review"
                 },
                 {
-                    label: "IEEE TENSYMP 2026 paper (accepted / presented)",
-                    detail: "HTTPS traffic classification from packet-burst statistics",
+                    "label": "IEEE TENSYMP 2026 · published and presented",
+                    "detail": "HTTPS classification from packet-burst statistics · Best Presenter recognition"
                 },
                 {
-                    label: "Manuscripts in review / ready to submit",
-                    detail: "IEEE TNSM · IEEE WIFS · IEEE Access · Elsevier Computer Networks",
+                    "label": "Three manuscripts under review",
+                    "detail": "IEEE TNSM: QKD Studio · IEEE QCNC 2027: key-buffer models · IEEE Networking Letters: IMBANG"
                 },
                 {
-                    label: "Research software and benchmarking",
-                    detail: "TrafficMAML, QKD Studio, seed-level reporting, ablations, baseline controls",
-                },
-                {
-                    label: "Patent application filed",
-                    detail: "Episodic Transformer for cross-domain traffic analysis",
-                },
-                {
-                    label: "Active areas",
-                    detail:
-                        "AI-enabled CPS security, anomaly detection, O-RAN, IoT/IoMT, privacy-aware monitoring",
-                },
-            ],
+                    "label": "Reproducible software and evaluation",
+                    "detail": "TrafficMAML, QKD Studio, matched controls, ablations and deterministic experiments"
+                }
+            ]
         },
         {
-            key: "senior-ds",
-            label: "Senior Data Scientist",
-            tagline: "5+ years shipping production ML across industries",
-            description:
-                "Senior-level applied AI track across BasiraTech, Innova Analytics, and industry projects — designed and deployed AI/data-science systems for industrial and business applications. Strong on anomaly detection, predictive maintenance, time-series modelling, geospatial analytics, APIs, dashboards, deployable ML, and stakeholder-facing technical delivery.",
-            evidence: [
+            "key": "senior-ds",
+            "label": "Senior Data Scientist / AI Lead",
+            "tagline": "6+ years across industrial AI, data platforms and enterprise applications",
+            "description": "Hands-on AI and technical leadership across Orbix IT Solution, Innova Analytics and project-based delivery. I connect business workflows with algorithm design, cloud data pipelines, model validation and deployable applications.",
+            "evidence": [
                 {
-                    label: "5+ years experience · 15+ AI products shipped",
-                    detail: "Energy, geospatial, industrial safety, fintech, customer service",
+                    "label": "AI Lead / Acting Technical Lead · Orbix",
+                    "detail": "Client-facing AI/ML architecture, engineering scope and product demonstrations"
                 },
                 {
-                    label: "Cisco AI Innovation Award · 2025",
-                    detail: ">90% incident detection on edge-deployed railway safety system",
+                    "label": "LawAI and CetakPro AI Designer",
+                    "detail": "Legal practice workflows, retrieval use cases and AI-assisted printing design"
                 },
                 {
-                    label: "Production RAG / LLM systems",
-                    detail: "Multi-model AI agents · 25% ticket-load reduction · 45 ms latency cut",
+                    "label": "Industrial analytics and predictive maintenance",
+                    "detail": "Energy-asset telemetry, anomaly indicators, OT / AVEVA PI integration and dashboards"
                 },
                 {
-                    label: "Edge ML on NVIDIA Jetson",
-                    detail: "YOLOv8 PPE detection at 98% accuracy",
+                    "label": "Production data and ML engineering",
+                    "detail": "Python, SQL, PySpark, AWS / GCP, APIs and model validation"
                 },
                 {
-                    label: "Streaming + MLOps at scale",
-                    detail: "GCP Pub/Sub + PySpark · +30% throughput · MLflow, Airflow, Docker",
-                },
-                {
-                    label: "Senior delivery & leadership",
-                    detail: "Led cross-functional teams, presented to C-suite stakeholders",
-                },
-            ],
-        },
-    ],
+                    "label": "Operations research and decision science",
+                    "detail": "PSO, chance constraints, safe RL / GRPO and contextual adversarial bandits"
+                }
+            ]
+        }
+    ]
 };
 
 export const researchInterests = [
+    {
+        title: "Safe Optimization & Decision Science",
+        description: "Chance-constrained swarm search, safety-budgeted reinforcement learning and contextual adversarial bandits for network and service-management decisions.",
+        icon: Cpu,
+    },
     {
         title: "AI-Enabled Cyber-Physical Systems Security",
         description:
@@ -162,69 +151,74 @@ export const researchInterests = [
 
 export const experiences = [
     {
-        company: "Multimedia University (MMU) — Faculty of AI and Engineering",
-        role: "Graduate Research Assistant",
-        period: "2025 – Present",
-        location: "Cyberjaya, Malaysia",
-        type: "research",
-        highlights: [
-            "Conduct research on AI-assisted cybersecurity, encrypted traffic intelligence, privacy-aware monitoring, quantum-safe networking, crypto-agility and adaptive security for O-RAN.",
-            "Develop reproducible evaluation protocols for few-shot encrypted-traffic classification, zero-day detection, domain-shift robustness and drift recovery.",
-            "Build research software pipelines for experiment automation, seed-level reproducibility, baseline controls, ablation studies and dataset export.",
-            "Developed TrafficMAML, a privacy-aware few-shot encrypted-traffic intelligence framework for TLS, QUIC, HTTPS, IoT and IoMT settings.",
-            "Built QKD Studio / QKD Geo Simulator, a reproducible QKD/PQC service-management simulator for key-pool dynamics, routing, scheduling, crypto-agility and closed-loop control.",
-            "Prepare manuscripts for IEEE TNSM, IEEE Access, IEEE WIFS and Elsevier Computer Networks, alongside a filed patent in cross-domain encrypted-traffic analysis.",
-        ],
+        "company": "Orbix IT Solution Sdn. Bhd.",
+        "role": "AI Lead / Acting Technical Lead",
+        "period": "2026 – Present",
+        "location": "Malaysia",
+        "type": "industry",
+        "highlights": [
+            "Lead client-facing AI/ML solution architecture and hands-on delivery, aligning business workflows, algorithms, engineering scope and product demonstrations.",
+            "LawAI: led a legal practice CRM and intelligent-workflow prototype with client and matter lookup, searchable records, billing requirements and legal AI retrieval use cases.",
+            "CetakPro AI Designer: steered the printing-industry product concept and demo, combining order and workflow management with AI-assisted design.",
+            "Develop agentic AI workflows and cloud-backed services across Python, Django / FastAPI, React, PostgreSQL and AWS."
+        ]
     },
     {
-        company: "VedTeq",
-        role: "GenAI & LLM Data Scientist (Part-time)",
-        period: "Jan 2025 – Mar 2025",
-        location: "Remote · India",
-        type: "industry",
-        highlights: [
-            "Built three production-grade RAG pipelines (LangChain + Faiss), reducing average latency by 45 ms.",
-            "Developed GPT-4o-mini agents that cut human ticket load by 25%, plus built production chatbot systems.",
-            "Authored a modular RAG framework, reducing new-client onboarding from three weeks to five days.",
-        ],
+        "company": "Multimedia University / TM R&D-funded research",
+        "role": "Graduate Research Assistant",
+        "period": "Jun 2025 – Present",
+        "location": "Cyberjaya, Malaysia",
+        "type": "research",
+        "highlights": [
+            "Develop reproducible Python / PyTorch experiments for data-efficient encrypted-traffic intelligence, with matched controls, ablations and cross-domain robustness tests.",
+            "Published a control-led evaluation protocol that found a +17.0-point in-domain gain and a 12.8-point reversal under held-out shift; a retrospective routing repair raised accuracy from 77.0% to 91.4% without retraining, matching a target-only classifier.",
+            "Built QKD Studio, a deterministic controller-in-the-loop service-management simulator with key-pool dynamics, telemetry, replay and experiment provenance.",
+            "Investigate stochastic network optimization, safety-constrained control, certified swarm search and network QoS / security trade-offs."
+        ]
     },
     {
-        company: "Innova Analytics",
-        role: "Senior Data Scientist",
-        period: "Jun 2022 – Jan 2025",
-        location: "Remote · Australia",
-        type: "industry",
-        highlights: [
-            "Re-architected the streaming stack (GCP Pub/Sub + PySpark) for a 30% throughput increase.",
-            "Deployed an LLM-powered well-data explorer that shortened insight lead-time from hours to minutes.",
-            "Built predictive-maintenance, time-series, anomaly-detection and sensor/plant-data analytics systems for industrial applications.",
-            "Implemented YOLOv8 PPE detection (98% accuracy) on Jetson edge devices and an AI-powered railway safety system (>90% incident detection) — Cisco AI Innovation Award (2025).",
-        ],
+        "company": "VedTeq (project-based)",
+        "role": "Technical Lead / GenAI Data Scientist",
+        "period": "Jan – Mar 2025",
+        "location": "Remote",
+        "type": "industry",
+        "highlights": [
+            "Architected Gemini/search-enabled recommendation, retrieval and AI-assistant workflows using web-derived and user-portfolio information.",
+            "Led technical design and integration of multi-agent data-ingestion pipelines and conversational interfaces."
+        ]
     },
     {
-        company: "Leading Engineers Solutions",
-        role: "Data Scientist",
-        period: "Apr 2021 – May 2022",
-        location: "Remote · Australia",
-        type: "industry",
-        highlights: [
-            "Built a housing-price prediction API (R² = 0.95) serving 50,000+ monthly users.",
-            "Automated council-document classification using BERT — 31-percentage-point accuracy uplift.",
-            "Built Dash/Plotly geospatial dashboards that halved disaster-response map-preparation time.",
-        ],
+        "company": "Innova Analytics",
+        "role": "Senior Data Scientist",
+        "period": "Jun 2022 – Jan 2025",
+        "location": "Australia / Remote",
+        "type": "industry",
+        "highlights": [
+            "Developed predictive-maintenance and time-series analytics for compressor and energy-asset operations, including telemetry, anomaly indicators and operational dashboards.",
+            "Built cloud and industrial-data pipelines with Python, SQL, PySpark, GCP / AWS and AVEVA PI / OT sources for model training and stakeholder reporting.",
+            "Delivered computer-vision safety monitoring, PPE detection and applied ML solutions with engineering and business teams."
+        ]
     },
     {
-        company: "Famacash",
-        role: "Data Science Intern",
-        period: "Nov 2020 – Apr 2021",
-        location: "Remote",
-        type: "industry",
-        highlights: [
-            "First professional data-science role — six-month internship covering the full ML lifecycle from data wrangling to model evaluation.",
-            "Built exploratory analysis pipelines and prototype predictive models on fintech transaction data.",
-            "Authored reusable preprocessing utilities and reporting notebooks used by the analytics team.",
-        ],
+        "company": "Leading Engineers Solutions",
+        "role": "Data Scientist",
+        "period": "Apr 2021 – May 2022",
+        "location": "Remote · Australia",
+        "type": "industry",
+        "highlights": [
+            "Built forecasting, regression and machine-learning solutions, translating operational requirements into reusable Python / SQL preparation, modelling and dashboard workflows."
+        ]
     },
+    {
+        "company": "FamaCash",
+        "role": "Data Science Intern",
+        "period": "Nov 2020 – Apr 2021",
+        "location": "Remote",
+        "type": "industry",
+        "highlights": [
+            "Supported analytical modelling, business reporting and data processing in a financial-services environment."
+        ]
+    }
 ];
 
 export const education = [
@@ -235,8 +229,8 @@ export const education = [
         location: "Cyberjaya, Malaysia",
         year: "2025 – Present",
         description:
-            "Graduate Research Assistant. Research on AI-assisted threat detection, encrypted traffic classification, privacy-aware network monitoring, QKD/PQC orchestration, adaptive network control and quantum-safe service management. Expected completion: February 2027.",
-        highlight: "Funded GRA supported by Telekom Malaysia · 1 journal paper · 1 IEEE TENSYMP paper · manuscripts under review / ready to submit",
+            "Graduate Research Assistant. Research on AI-assisted threat detection, encrypted traffic classification, privacy-aware network monitoring, QKD/PQC orchestration, adaptive network control and quantum-safe service management. Expected completion: March 2027.",
+        highlight: "Funded GRA supported by Telekom Malaysia · 2 published journal articles · 1 published IEEE TENSYMP paper · manuscripts under review",
     },
     {
         institution: "Bangladesh Army International University of Science and Technology (BAIUST)",
@@ -252,86 +246,129 @@ export const education = [
 
 export const publications = [
     {
-        type: "journal",
-        title:
-            "A Systematic Literature Review on Data-Efficient and Adaptive Learning Techniques for Encrypted Traffic Classification Under Modern Protocols",
-        authors:
-            "Rahaman, M., Mahmud, A., Abd Aziz, A., Abujawa, O. M. S., & Chin, J.-J.",
-        venue: "Computers (MDPI), 15(5), 319",
-        year: "2026",
-        url: "https://doi.org/10.3390/computers15050319",
-        tags: ["PRISMA 2020", "Encrypted Traffic", "TLS 1.3 / QUIC", "First Author"],
-        description:
-            "A PRISMA-2020 systematic review screening 500 studies down to 22, mapping data-efficient and adaptive learning techniques for encrypted-traffic classification under modern privacy-preserving protocols.",
+        "type": "journal",
+        "title": "Locating and Repairing Negative Transfer in Few-Shot IoT and Encrypted Traffic Classification with a Control-Led Evaluation Protocol",
+        "authors": "Rahaman, M., Mahmud, A., Abd Aziz, A., Abujawa, O. M. S., & Chin, J.-J.",
+        "venue": "Machine Learning and Knowledge Extraction, 8(11), 377",
+        "year": "2026",
+        "status": "Published · 12 November 2026",
+        "url": "https://doi.org/10.3390/make8110377",
+        "tags": [
+            "Few-Shot Learning",
+            "Negative Transfer",
+            "Control-Led Evaluation",
+            "First Author"
+        ],
+        "description": "A control-led protocol auditing adaptation under domain shift. It found a +17.0-point in-domain gain and a 12.8-point reversal on a held-out target. A retrospective support-set router repaired accuracy from 77.0% to 91.4% without retraining, matching a target-only classifier; unfamiliar networks remain a limitation."
     },
     {
-        type: "conference",
-        title:
-            "Benchmarking Deep and Ensemble Learning for HTTPS Traffic Classification: The Case for Packet-Burst Statistics and Interpretability",
-        authors: "Rahaman, M. et al.",
-        venue: "IEEE Region 10 Symposium (TENSYMP), Penang, Malaysia",
-        year: "2026",
-        status: "Accepted / Presented",
-        url: "#",
-        tags: ["HTTPS", "Deep Learning", "Interpretability"],
-        description:
-            "Conference paper and presentation comparing deep and ensemble models for HTTPS traffic classification from packet-burst statistics, with an emphasis on interpretability.",
-        image: "/eventphotos/IEEE_10_SYMP_2026_upcoming/B859A90B-54A6-41AC-93D0-9E2851E8D7E6_1_105_c.jpeg",
-        imageAlt:
-            "IEEE TENSYMP 2026 presentation slide for HTTPS traffic classification work",
+        "type": "journal",
+        "title": "A Systematic Literature Review on Data-Efficient and Adaptive Learning Techniques for Encrypted Traffic Classification Under Modern Protocols",
+        "authors": "Rahaman, M., Mahmud, A., Abd Aziz, A., Abujawa, O. M. S., & Chin, J.-J.",
+        "venue": "Computers, 15(5), 319",
+        "year": "2026",
+        "status": "Published",
+        "url": "https://doi.org/10.3390/computers15050319",
+        "tags": [
+            "PRISMA 2020",
+            "Encrypted Traffic",
+            "TLS / QUIC",
+            "First Author"
+        ],
+        "description": "A systematic review of data-efficient and adaptive learning for encrypted-traffic classification under modern protocols."
     },
     {
-        type: "manuscript",
-        title:
-            "Evading the Strategic Eavesdropper: Adversarial Bandits for Quantum-Safe O-RAN",
-        authors: "Rahaman, M. et al.",
-        venue: "IEEE WIFS, in review",
-        year: "2026",
-        status: "In Review",
-        url: "#",
-        tags: ["O-RAN", "Adversarial Bandits", "Quantum-Safe Networking"],
-        description:
-            "Manuscript positioning contextual adversarial-bandit control for crypto-agile, quantum-safe O-RAN operation under a strategic eavesdropper.",
+        "type": "conference",
+        "title": "Benchmarking Deep and Ensemble Learning for HTTPS Traffic Classification: The Case for Packet-Burst Statistics and Interpretability",
+        "authors": "Rahaman, M. et al.",
+        "venue": "IEEE Region 10 Symposium (TENSYMP), Penang, Malaysia",
+        "year": "2026",
+        "status": "Published / Presented",
+        "url": "https://doi.org/10.1109/TENSYMP68909.2026.11703995",
+        "tags": [
+            "HTTPS",
+            "Packet-Burst Statistics",
+            "Interpretability"
+        ],
+        "description": "Benchmarks deep and ensemble models for HTTPS traffic classification using packet-burst statistics and interpretable features. Received IEEE TENSYMP 2026 Best Presenter recognition.",
+        "image": "/eventphotos/IEEE_10_SYMP_2026_upcoming/B859A90B-54A6-41AC-93D0-9E2851E8D7E6_1_105_c.jpeg",
+        "imageAlt": "IEEE TENSYMP 2026 HTTPS traffic classification presentation"
     },
     {
-        type: "manuscript",
-        title:
-            "QKD Studio: A Reproducible Discrete-Time Testbed for Service-Management and Closed-Loop Control Experiments in Quantum Key Distribution Networks",
-        authors: "Rahaman, M., & Mahmud, A.",
-        venue: "IEEE Transactions on Network and Service Management, in review",
-        year: "2026",
-        status: "In Review",
-        url: "https://github.com/muntakim1/qkd-geo-simulator",
-        tags: ["QKD", "Service Management", "Reproducible Systems"],
-        description:
-            "Research-software manuscript describing a deterministic QKD service-management simulator with per-tick datasets, run identities, and a programmable control plane.",
+        "type": "manuscript",
+        "title": "QKD Studio: A Reproducible Discrete-Time Testbed for Service-Management and Closed-Loop Control Experiments in Quantum Key Distribution Networks",
+        "authors": "Rahaman, M., & Mahmud, A.",
+        "venue": "IEEE Transactions on Network and Service Management",
+        "year": "2026",
+        "status": "Under review · following major revision",
+        "url": "#",
+        "tags": [
+            "QKD",
+            "Service Management",
+            "Closed-Loop Control"
+        ],
+        "description": "A deterministic discrete-time testbed for QKD key-pool and service-demand experiments, with telemetry, replay, run provenance and a programmable control plane. Research code is private; a demonstration or access can be requested."
     },
     {
-        type: "manuscript",
-        title:
-            "Auditing Few-Shot Meta-Learning Under Domain Shift: A Control-Led Protocol for IoT and IoMT Traffic Classification",
-        authors: "Rahaman, M. et al.",
-        venue: "IEEE Access, ready to submit",
-        year: "2026",
-        status: "Ready to Submit",
-        url: "https://github.com/muntakim1/trafficmaml-framework",
-        tags: ["TrafficMAML", "Domain Shift", "IoT / IoMT"],
-        description:
-            "Control-led TrafficMAML manuscript auditing few-shot meta-learning under domain shift for IoT and IoMT traffic classification.",
+        "type": "manuscript",
+        "title": "Which Key Unit? Calibrating Skip-Free Stochastic Models of QKD Key Buffers on Real Key-Generation Traces",
+        "authors": "Rahaman, M. et al.",
+        "venue": "IEEE QCNC 2027",
+        "year": "2027",
+        "status": "Under review",
+        "url": "#",
+        "tags": [
+            "QKD",
+            "Key Buffers",
+            "Stochastic Models"
+        ],
+        "description": "Studies key-unit calibration for skip-free stochastic QKD buffer models using real key-generation traces."
     },
     {
-        type: "manuscript",
-        title:
-            "The Adaptation-Detection Tension in Few-Shot Traffic Classification: A Dual Readout for Zero-Day Detection",
-        authors: "Rahaman, M. et al.",
-        venue: "Elsevier Computer Networks, ready to submit",
-        year: "2026",
-        status: "Ready to Submit",
-        url: "https://github.com/muntakim1/trafficmaml-framework",
-        tags: ["Zero-Day Detection", "Dual Readout", "Drift Recovery"],
-        description:
-            "TrafficMAML manuscript focused on the tension between adaptation and novelty detection in few-shot encrypted-traffic classification.",
+        "type": "manuscript",
+        "title": "IMBANG: Balancing DDoS Mitigation and Service Outages with Safety-Spanning Group-Relative Policy Optimisation",
+        "authors": "Rahaman, M. et al.",
+        "venue": "IEEE Networking Letters",
+        "year": "2026",
+        "status": "Under review",
+        "url": "#",
+        "tags": [
+            "Safe RL",
+            "GRPO",
+            "DDoS Mitigation"
+        ],
+        "description": "A safety-budgeted, critic-free GRPO policy balancing mitigation and service continuity. In simulation, it reduced severe service outages by 57% against Sentinel across the reported evaluation."
     },
+    {
+        "type": "manuscript",
+        "title": "Certified Safe–Coherent Multilayer Network Optimization: Differential–Quadratic Multi-Swarm Search",
+        "authors": "Rahaman, M. et al.",
+        "venue": "Research manuscript",
+        "year": "2026",
+        "status": "Research manuscript",
+        "url": "#",
+        "tags": [
+            "PSO",
+            "Chance Constraints",
+            "Safety Certification"
+        ],
+        "description": "Chance-constrained radio–transport–compute optimization with safe multi-swarm PSO, differential mutation and quadratic interpolation. The manuscript reports 45 stress-test runs and an independent 50,000-scenario safety audit."
+    },
+    {
+        "type": "manuscript",
+        "title": "Evading the Strategic Eavesdropper: Adversarial Bandits for Quantum-Safe O-RAN",
+        "authors": "Rahaman, M. et al.",
+        "venue": "Research manuscript",
+        "year": "2026",
+        "status": "Research manuscript",
+        "url": "#",
+        "tags": [
+            "O-RAN",
+            "Contextual EXP3",
+            "QKD / PQC"
+        ],
+        "description": "A latency-aware contextual EXP3 bandit for QKD / PQC resource selection under strategic eavesdropping. The manuscript reports 58.6% higher simulated reward than a fixed cryptographic baseline across 20 seeds."
+    }
 ];
 
 export const patents = [
@@ -349,6 +386,24 @@ export const patents = [
 
 export const innovations = [
     {
+        title: "LawAI — Legal Practice Workflows",
+        status: "Orbix · product prototype and AI / technical leadership",
+        year: "2026",
+        url: "#",
+        summary: "Led the design of a legal practice CRM and intelligent-workflow prototype connecting matter management, searchable records and legal AI retrieval.",
+        highlights: ["Client and matter lookup through unique identifiers", "Searchable records and billing requirements", "Legal AI retrieval use cases and client-facing demonstrations"],
+        tags: ["Enterprise AI", "Legal Workflows", "RAG"],
+    },
+    {
+        title: "CetakPro AI Designer",
+        status: "Orbix · printing-industry concept and demo",
+        year: "2026",
+        url: "#",
+        summary: "Steered an AI-assisted design concept for printing businesses, linking creative work with order and production workflows.",
+        highlights: ["AI-assisted design capabilities", "Order and workflow management", "Localized customer-facing product materials"],
+        tags: ["Applied AI", "Design", "Workflow Management"],
+    },
+    {
         title: "TrafficMAML Framework",
         status: "Few-shot and privacy-aware encrypted traffic intelligence",
         year: "2026",
@@ -357,9 +412,9 @@ export const innovations = [
             "A reproducible few-shot learning framework for encrypted traffic classification under domain shift, zero-day classes and drift conditions.",
         highlights: [
             "TLS, QUIC, HTTPS, IoT and IoMT traffic evaluation",
-            "Leakage-aware split design and same-budget baseline controls",
+            "Same-budget baseline controls and cross-domain robustness tests",
             "Few-shot/meta-learning for scarce labels and changing protocols",
-            "Supports privacy-preserving network monitoring and CPS-style traffic intelligence",
+            "Published MAKE evaluation: matched controls, negative-transfer diagnosis and routing repair",
         ],
         tags: ["Meta-Learning", "Zero-Day", "Traffic Classification", "Drift"],
     },
@@ -373,7 +428,7 @@ export const innovations = [
         highlights: [
             "Published first-author MDPI Computers systematic review",
             "Payload-free monitoring through metadata and flow statistics",
-            "IoT, IoMT, TLS, QUIC, HTTPS and VPN traffic settings",
+            "Published MAKE study on negative transfer and domain shift",
             "Privacy-preserving cybersecurity constraints and reproducible evaluation",
         ],
         tags: ["Encrypted Traffic", "Privacy", "TLS / QUIC", "IoT / IoMT"],
@@ -382,14 +437,14 @@ export const innovations = [
         title: "QKD Studio / QKD Geo Simulator",
         status: "Quantum-safe network service-management simulator",
         year: "2026",
-        url: "https://github.com/muntakim1/qkd-geo-simulator",
+        url: "mailto:muntakim.cse@gmail.com?subject=QKD%20Studio%20demo%20or%20research%20access",
         summary:
-            "A reproducible QKD/PQC network service-management simulator for key-pool dynamics, routing, scheduling, crypto-agility and closed-loop controller evaluation.",
+            "A Rust / Tauri research testbed combining a geospatial topology editor, deterministic QKD simulation, key-pool dynamics and controller-in-the-loop evaluation. Research code is private; demonstrations and access are available on request.",
         highlights: [
             "Discrete-time simulation with key-pool and service-demand modelling",
             "QKD/PQC selection, routing policies and controller interfaces",
-            "REST/WebSocket control plane for external experiments",
-            "Critical-infrastructure security and adaptive cyber-resilience experiments",
+            "Deterministic replay, run provenance and REST/WebSocket control",
+            "IEEE TNSM manuscript under review following major revision",
         ],
         tags: ["QKD", "PQC", "Crypto-Agility", "Rust", "Tauri"],
     },
@@ -404,13 +459,19 @@ export const innovations = [
             "Adaptive security for future cyber-physical communication systems",
             "Threat modelling for strategic eavesdropping scenarios",
             "Trustworthy control decisions under adversarial pressure",
-            "IEEE WIFS manuscript currently in review",
+            "2026 research manuscript · contextual EXP3 evaluation",
         ],
         tags: ["O-RAN", "Adversarial Bandits", "PQC", "QKD"],
     },
 ];
 
 export const achievements = [
+    {
+        title: "Best Presenter — IEEE TENSYMP 2026",
+        organization: "IEEE Region 10 Symposium · Penang, Malaysia",
+        year: "2026",
+        description: "Recognition for the presentation on HTTPS traffic classification, packet-burst statistics and interpretability.",
+    },
     {
         title: "Gold Medal — ITEX 2026",
         organization:
@@ -429,7 +490,7 @@ export const achievements = [
     {
         title: "Cisco AI Innovation Award",
         organization: "Cisco",
-        year: "2025",
+        year: "2024",
         description:
             "Recognised for an AI-powered railway safety system achieving >90% incident-detection accuracy, deployed on edge hardware.",
     },
@@ -589,6 +650,7 @@ export const skills = {
         "Intrusion Detection",
         "Protocol Security Analysis",
     ],
+    optimization: ["Particle Swarm Optimization", "Chance Constraints", "Stochastic Optimization", "Safe RL / GRPO", "Contextual EXP3", "Monte Carlo Evaluation", "Scenario-Based Safety Certification"],
     aiml: [
         "Transformers",
         "CNNs",
@@ -607,8 +669,8 @@ export const skills = {
         "Prophet",
         "SAX",
     ],
-    languages: ["Python", "Rust", "SQL / PostgreSQL", "Java", "C++", "C#", "ReactJS", "Node.js"],
-    frameworks: ["TensorFlow", "PyTorch", "Keras", "Scikit-learn", "OpenCV", "LangChain", "LangGraph", "FastAPI", "Flask"],
+    languages: ["Golang", "JavaScript / TypeScript", "Python", "Rust", "SQL / PostgreSQL", "Java", "C++", "C#", "ReactJS", "Node.js"],
+    frameworks: ["TensorFlow", "PyTorch", "Keras", "Scikit-learn", "OpenCV", "LangChain", "LangGraph", "FastAPI", "Django", "React", "Flask"],
     edgeMlops: [
         "NVIDIA Jetson",
         "Docker",
@@ -623,6 +685,9 @@ export const skills = {
     cloudData: [
         "AWS",
         "GCP",
+        "Redshift",
+        "Kafka",
+        "AVEVA PI / OT Data",
         "BigQuery",
         "Spark / PySpark",
         "DuckDB",

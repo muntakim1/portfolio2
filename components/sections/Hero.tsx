@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download, MapPin, Mail, Medal, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
-import { personalInfo } from "@/lib/static-data";
+import { personalInfo, publications, innovations } from "@/lib/static-data";
 
 const badges = [
     "AI-Enabled CPS Security",
-    "Privacy-Preserving Monitoring",
+    "Operations Research",
     "TrafficMAML",
     "QKD Studio",
-    "O-RAN Crypto-Agility",
+    "Safe RL & Optimization",
     "Production ML at Scale",
 ];
 
@@ -36,7 +36,7 @@ export function Hero() {
                                 Researcher · MMU FAIE
                             </span>
                             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-accent">
-                                Senior Data Scientist · 5+ yrs
+                                AI / Technical Lead · 6+ yrs
                             </span>
                         </div>
 
@@ -45,23 +45,7 @@ export function Hero() {
                         </h1>
 
                         <p className="mt-4 text-lg text-muted-foreground sm:text-xl md:text-2xl">
-                            Researching{" "}
-                            <span className="text-foreground font-medium">
-                                AI-enabled cyber-physical systems security
-                            </span>{" "}
-                            and{" "}
-                            <span className="text-foreground font-medium">
-                                privacy-preserving network monitoring
-                            </span>{" "}
-                            through reproducible research software — while advancing{" "}
-                            <span className="text-foreground font-medium">
-                                quantum-safe networking
-                            </span>{" "}
-                            and shipping{" "}
-                            <span className="text-foreground font-medium">
-                                production ML
-                            </span>{" "}
-                            across energy, edge, and GenAI for global enterprises.
+                            Building <span className="text-foreground font-medium">applied AI and decision systems</span> for industrial operations and enterprise workflows. Researching <span className="text-foreground font-medium">robust learning, safe optimization and quantum-safe networks</span> at Multimedia University, alongside AI and technical leadership at Orbix.
                         </p>
 
                         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -172,9 +156,9 @@ export function Hero() {
                         {/* Stat strip */}
                         <div className="mt-3 grid grid-cols-3 gap-2">
                             {[
-                                { v: "6", l: "Outputs" },
-                                { v: "4", l: "Innovations" },
-                                { v: "1", l: "Patent" },
+                                { v: String(publications.filter((p) => p.type !== "manuscript").length), l: "Published" },
+                                { v: String(innovations.length), l: "Innovations" },
+                                { v: "6+", l: "Years in AI" },
                             ].map((s) => (
                                 <div
                                     key={s.l}

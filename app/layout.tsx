@@ -13,9 +13,9 @@ const serif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Muntakimur Rahaman | AI-Enabled CPS Security & Quantum-Safe Networking",
+  title: "Muntakimur Rahaman | AI Lead, Data Science & Quantum-Safe Research",
   description:
-    "Researcher at Multimedia University working on AI-enabled cyber-physical systems security, privacy-preserving network monitoring, encrypted traffic intelligence, anomaly detection, and quantum-safe networking.",
+    "AI and technical lead with 6+ years in applied data science. Research at Multimedia University spans robust learning, operations research and quantum-safe networking.",
   keywords: [
     "Muntakimur Rahaman",
     "Muntakim",
