@@ -504,6 +504,15 @@ export const service = [
         description:
             "Presented peer-reviewed work on HTTPS traffic classification and received Best Presenter recognition.",
     },
+    {
+        role: "Research Demonstration",
+        organization: "Festival Idea Putrajaya 2026",
+        venue: "Putrajaya, Malaysia",
+        location: "Putrajaya, Malaysia",
+        year: "2026",
+        description:
+            "Demonstrated QKD Studio and quantum-safe networking research, including hybrid PQC–QKD orchestration.",
+    },
 ];
 
 export const events = [
@@ -591,6 +600,18 @@ export const events = [
         tag: "Talk",
     },
 ];
+
+export const acknowledgment = {
+    title: "Festival Idea Putrajaya 2026",
+    image: "/eventphotos/Festival_Idea_Putrajaya_2026/quantum-chip.jpeg",
+    imageAlt:
+        "Muntakimur Rahaman holding a quantum chip at Festival Idea Putrajaya 2026",
+    caption: "Festival Idea Putrajaya 2026 — holding a quantum chip.",
+    paragraphs: [
+        "A special thanks to Tan, a theoretical physicist from Universiti Teknologi Malaysia (UTM), for kindly letting me hold the precious quantum chip, sharing his knowledge, and, most importantly, encouraging me to pursue research in quantum technologies. His words of encouragement genuinely strengthened my motivation to explore this fascinating field further.",
+        "As a fully funded Master's researcher and Graduate Research Assistant (GRA) at Multimedia University (MMU), I have been exploring Quantum Key Distribution (QKD), AI-driven simulation, and quantum-secure communication through our QKD Studio research platform.",
+    ],
+};
 
 export const skills = {
     securityNetworking: [

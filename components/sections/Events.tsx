@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { events } from "@/lib/static-data";
+import { acknowledgment, events } from "@/lib/static-data";
 import { basePath } from "@/lib/site";
 
 export function Events() {
@@ -90,6 +90,38 @@ export function Events() {
                             </div>
                         </motion.button>
                     ))}
+                </div>
+
+                <div className="mt-8 overflow-hidden rounded-md border border-border bg-card">
+                    <div className="grid md:grid-cols-[minmax(0,1fr)_18rem]">
+                        <div className="flex flex-col justify-center p-5 sm:p-6">
+                            <p className="font-mono text-[10px] uppercase tracking-wider text-primary">
+                                Special thanks · {acknowledgment.title}
+                            </p>
+                            {acknowledgment.paragraphs.map((paragraph) => (
+                                <p
+                                    key={paragraph}
+                                    className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground"
+                                >
+                                    {paragraph}
+                                </p>
+                            ))}
+                        </div>
+                        <div className="border-t border-border md:border-l md:border-t-0">
+                            <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
+                                <Image
+                                    src={`${basePath}${acknowledgment.image}`}
+                                    alt={acknowledgment.imageAlt}
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 18rem"
+                                    className="object-cover"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <p className="border-t border-border px-5 py-2 text-xs text-muted-foreground">
+                        {acknowledgment.caption}
+                    </p>
                 </div>
             </Container>
 
