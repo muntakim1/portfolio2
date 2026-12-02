@@ -105,6 +105,12 @@ export const researchInterests = [
 
 export const news = [
     {
+        date: "Dec 2026",
+        category: "Review",
+        text: "New manuscript “When Offline AUROC Misleads” is under review at Cybersecurity (SpringerOpen).",
+        href: null,
+    },
+    {
         date: "Nov 2026",
         category: "Publication",
         text: "Paper “Locating and Repairing Negative Transfer in Few-Shot IoT and Encrypted Traffic Classification” published in Machine Learning and Knowledge Extraction (MDPI).",
@@ -305,7 +311,7 @@ export const publications = [
         "authors": "Rahaman, M., & Mahmud, A.",
         "venue": "IEEE Transactions on Network and Service Management",
         "year": "2026",
-        "status": "Under review · following major revision",
+        "status": "Under review · resubmission",
         "url": "#",
         "tags": [
             "QKD",
@@ -318,7 +324,7 @@ export const publications = [
         "type": "manuscript",
         "title": "Which Key Unit? Calibrating Skip-Free Stochastic Models of QKD Key Buffers on Real Key-Generation Traces",
         "authors": "Rahaman, M. et al.",
-        "venue": "IEEE QCNC 2027",
+        "venue": "IEEE QCNC 2027, Track 3",
         "year": "2027",
         "status": "Under review",
         "url": "#",
@@ -333,7 +339,7 @@ export const publications = [
         "type": "manuscript",
         "title": "IMBANG: Balancing DDoS Mitigation and Service Outages with Safety-Spanning Group-Relative Policy Optimisation",
         "authors": "Rahaman, M. et al.",
-        "venue": "IEEE Networking Letters",
+        "venue": "IEEE Transactions on Network and Service Management",
         "year": "2026",
         "status": "Under review",
         "url": "#",
@@ -346,33 +352,19 @@ export const publications = [
     },
     {
         "type": "manuscript",
-        "title": "Certified Safe–Coherent Multilayer Network Optimization: Differential–Quadratic Multi-Swarm Search",
+        "title": "When Offline AUROC Misleads: Memory, Context, and Causal-Alarm Trade-offs in Open-Set IoT Intrusion Detection",
         "authors": "Rahaman, M. et al.",
-        "venue": "Research manuscript",
+        "venue": "Cybersecurity (SpringerOpen)",
         "year": "2026",
-        "status": "Research manuscript",
+        "status": "Under review",
         "url": "#",
         "tags": [
-            "PSO",
-            "Chance Constraints",
-            "Safety Certification"
+            "Open-Set Detection",
+            "Intrusion Detection",
+            "IoT Security",
+            "Evaluation"
         ],
-        "description": "Chance-constrained radio–transport–compute optimization with safe multi-swarm PSO, differential mutation and quadratic interpolation. The manuscript reports 45 stress-test runs and an independent 50,000-scenario safety audit."
-    },
-    {
-        "type": "manuscript",
-        "title": "Evading the Strategic Eavesdropper: Adversarial Bandits for Quantum-Safe O-RAN",
-        "authors": "Rahaman, M. et al.",
-        "venue": "Research manuscript",
-        "year": "2026",
-        "status": "Research manuscript",
-        "url": "#",
-        "tags": [
-            "O-RAN",
-            "Contextual EXP3",
-            "QKD / PQC"
-        ],
-        "description": "A latency-aware contextual EXP3 bandit for QKD / PQC resource selection under strategic eavesdropping. The manuscript reports 58.6% higher simulated reward than a fixed cryptographic baseline across 20 seeds."
+        "description": "Examines when offline AUROC misleads model selection in open-set IoT intrusion detection, analysing memory, context, and causal-alarm trade-offs for deployment-oriented evaluation."
     }
 ];
 
