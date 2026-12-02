@@ -1,18 +1,20 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useCallback } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { MapPin, Calendar, X, ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { events } from "@/lib/static-data";
+import { basePath } from "@/lib/site";
 
 export function Events() {
     const [activeEvent, setActiveEvent] = useState<number | null>(null);
     const [activePhoto, setActivePhoto] = useState(0);
 
-    const openEvent = (i: number) => {
-        setActiveEvent(i);
+    const openEvent = (index: number) => {
+        setActiveEvent(index);
         setActivePhoto(0);
     };
     const closeEvent = useCallback(() => setActiveEvent(null), []);
@@ -21,11 +23,14 @@ export function Events() {
 
     const next = useCallback(() => {
         if (!event) return;
-        setActivePhoto((p) => (p + 1) % event.photos.length);
+        setActivePhoto((photo) => (photo + 1) % event.photos.length);
     }, [event]);
+
     const prev = useCallback(() => {
         if (!event) return;
-        setActivePhoto((p) => (p - 1 + event.photos.length) % event.photos.length);
+        setActivePhoto(
+            (photo) => (photo - 1 + event.photos.length) % event.photos.length
+        );
     }, [event]);
 
     useEffect(() => {
@@ -40,81 +45,47 @@ export function Events() {
     }, [activeEvent, closeEvent, next, prev]);
 
     return (
-        <section id="events" className="py-20 bg-muted/40">
-            <Container>
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-12 text-center"
-                >
-                    <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">
-                        Conferences · Exhibitions · Talks
-                    </p>
-                    <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl mb-4">
-                        Events
-                    </h2>
-                    <p className="mx-auto max-w-2xl text-muted-foreground">
-                        Moments from research events, award ceremonies, and the
-                        broader research community.
-                    </p>
-                </motion.div>
+        <section id="activities" className="border-t border-border/60 py-14 sm:py-16">
+            <Container className="max-w-5xl">
+                <SectionHeading>Activities</SectionHeading>
 
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {events.map((ev, i) => (
+                <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                    Selected moments from conferences, exhibitions, and the research
+                    community.
+                </p>
+
+                <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {events.map((item, index) => (
                         <motion.button
-                            key={ev.slug}
-                            initial={{ opacity: 0, y: 16 }}
+                            key={item.slug}
+                            initial={{ opacity: 0, y: 8 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: i * 0.05 }}
-                            onClick={() => ev.photos.length > 0 && openEvent(i)}
-                            disabled={ev.photos.length === 0}
-                            className="group relative overflow-hidden rounded-xl border border-border bg-card text-left transition-all hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+                            transition={{ duration: 0.3, delay: index * 0.04 }}
+                            onClick={() =>
+                                item.photos.length > 0 && openEvent(index)
+                            }
+                            disabled={item.photos.length === 0}
+                            className="group overflow-hidden rounded-md border border-border bg-card text-left transition-colors hover:border-primary/40 disabled:cursor-not-allowed"
                         >
                             <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                                {ev.cover ? (
-                                    <Image
-                                        src={ev.cover}
-                                        alt={ev.title}
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                    />
-                                ) : (
-                                    <div className="flex h-full items-center justify-center text-muted-foreground">
-                                        <ImageIcon className="h-10 w-10 opacity-40" />
-                                    </div>
-                                )}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                                <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-black/40 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white backdrop-blur">
-                                    {ev.tag}
-                                </span>
-                                {ev.photos.length > 1 && (
-                                    <span className="absolute right-3 top-3 rounded-full border border-white/30 bg-black/40 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
-                                        +{ev.photos.length} photos
-                                    </span>
-                                )}
-                                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                                    <h3 className="font-serif text-lg font-semibold leading-snug">
-                                        {ev.title}
-                                    </h3>
-                                </div>
+                                <Image
+                                    src={`${basePath}${item.cover}`}
+                                    alt={item.title}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, 33vw"
+                                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                />
                             </div>
                             <div className="p-4">
-                                <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                                    <span className="inline-flex items-center gap-1">
-                                        <Calendar className="h-3.5 w-3.5" />
-                                        {ev.date}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1">
-                                        <MapPin className="h-3.5 w-3.5" />
-                                        {ev.venue}
-                                    </span>
-                                </div>
-                                <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
-                                    {ev.summary}
+                                <p className="font-mono text-[10px] uppercase tracking-wider text-primary">
+                                    {item.tag} · {item.date}
+                                </p>
+                                <h3 className="mt-1 font-serif text-base font-semibold leading-snug">
+                                    {item.title}
+                                </h3>
+                                <p className="mt-1 text-xs text-muted-foreground">
+                                    {item.venue}
                                 </p>
                             </div>
                         </motion.button>
@@ -122,7 +93,6 @@ export function Events() {
                 </div>
             </Container>
 
-            {/* Lightbox */}
             <AnimatePresence>
                 {event && (
                     <motion.div
@@ -163,16 +133,16 @@ export function Events() {
 
                         <motion.div
                             key={activePhoto}
-                            initial={{ opacity: 0, scale: 0.97 }}
+                            initial={{ opacity: 0, scale: 0.98 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.97 }}
+                            exit={{ opacity: 0, scale: 0.98 }}
                             transition={{ duration: 0.2 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-card"
+                            className="relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-md bg-card"
                         >
                             <div className="relative aspect-[16/10] w-full bg-black">
                                 <Image
-                                    src={event.photos[activePhoto]}
+                                    src={`${basePath}${event.photos[activePhoto]}`}
                                     alt={`${event.title} — photo ${activePhoto + 1}`}
                                     fill
                                     sizes="100vw"
@@ -193,9 +163,6 @@ export function Events() {
                                         {activePhoto + 1} / {event.photos.length}
                                     </span>
                                 </div>
-                                <p className="mt-2 text-sm text-muted-foreground">
-                                    {event.summary}
-                                </p>
                             </div>
                         </motion.div>
                     </motion.div>

@@ -1,232 +1,164 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { ExternalLink, FileText, BookOpen, Lightbulb, ClipboardList } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { publications, patents } from "@/lib/static-data";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { patents, personalInfo, publications } from "@/lib/static-data";
 
-export function Publications() {
-    const journalPublications = publications.filter((p) => p.type === "journal");
-    const conferencePublications = publications.filter((p) => p.type === "conference");
-    const manuscriptPublications = publications.filter((p) => p.type === "manuscript");
+function Authors({ authors }: { authors: string }) {
+    const needle = "Rahaman, M.";
+    if (!authors.includes(needle)) return <>{authors}</>;
 
+    const parts = authors.split(needle);
     return (
-        <section id="publications" className="py-20 bg-muted/40">
-            <Container>
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-12 text-center"
-                >
-                    <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">
-                        Research Outputs
-                    </p>
-                    <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl mb-4">
-                        Publications &amp; IP
-                    </h2>
-                    <p className="mx-auto max-w-2xl text-muted-foreground">
-                        Peer-reviewed work, conference papers, and patent applications
-                        on encrypted-traffic analysis and quantum-safe networking.
-                    </p>
-                </motion.div>
-
-                <div className="mx-auto max-w-4xl space-y-10">
-                    {/* Journal Articles */}
-                    <div>
-                        <div className="mb-4 flex items-center gap-2">
-                            <BookOpen className="h-4 w-4 text-primary" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                                Peer-Reviewed Journal Articles
-                            </h3>
-                        </div>
-                        <div className="space-y-4">
-                            {journalPublications.map((pub, idx) => (
-                                <PublicationItem key={idx} pub={pub} index={idx + 1} />
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Conference Papers */}
-                    <div>
-                        <div className="mb-4 flex items-center gap-2">
-                            <FileText className="h-4 w-4 text-primary" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                                Conference Papers
-                            </h3>
-                        </div>
-                        <div className="space-y-4">
-                            {conferencePublications.map((pub, idx) => (
-                                <PublicationItem
-                                    key={idx}
-                                    pub={pub}
-                                    index={journalPublications.length + idx + 1}
-                                />
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Manuscripts */}
-                    <div>
-                        <div className="mb-4 flex items-center gap-2">
-                            <ClipboardList className="h-4 w-4 text-primary" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                                Manuscripts In Review &amp; Preparation
-                            </h3>
-                        </div>
-                        <div className="space-y-4">
-                            {manuscriptPublications.map((pub, idx) => (
-                                <PublicationItem
-                                    key={idx}
-                                    pub={pub}
-                                    index={
-                                        journalPublications.length +
-                                        conferencePublications.length +
-                                        idx +
-                                        1
-                                    }
-                                />
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Patents */}
-                    <div>
-                        <div className="mb-4 flex items-center gap-2">
-                            <Lightbulb className="h-4 w-4 text-primary" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                                Patents &amp; Intellectual Property
-                            </h3>
-                        </div>
-                        <div className="space-y-4">
-                            {patents.map((p, idx) => (
-                                <motion.div
-                                    key={idx}
-                                    initial={{ opacity: 0, y: 12 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.4 }}
-                                    className="group relative rounded-xl border border-border bg-card p-6 hover:border-primary/40 transition-all"
-                                >
-                                    <div className="flex items-start gap-4">
-                                        <span className="cite-num">
-                                            {publications.length + idx + 1}
-                                        </span>
-                                        <div className="flex-1">
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-accent">
-                                                    {p.status}
-                                                </span>
-                                                <span className="font-mono text-xs text-muted-foreground">
-                                                    {p.year}
-                                                </span>
-                                            </div>
-                                            <h4 className="mt-2 font-serif text-lg font-semibold leading-snug">
-                                                {p.title}
-                                            </h4>
-                                            <p className="mt-1 text-sm text-muted-foreground italic">
-                                                {p.inventor}
-                                            </p>
-                                            <p className="mt-3 text-sm text-muted-foreground">
-                                                {p.description}
-                                            </p>
-                                            <div className="mt-3 flex flex-wrap gap-1.5">
-                                                {p.tags.map((t) => (
-                                                    <span
-                                                        key={t}
-                                                        className="rounded-md bg-muted px-2 py-0.5 text-[11px] text-muted-foreground"
-                                                    >
-                                                        {t}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </Container>
-        </section>
+        <>
+            {parts.map((part, index) => (
+                <span key={index}>
+                    {part}
+                    {index < parts.length - 1 && (
+                        <strong className="font-semibold text-foreground">
+                            {needle}
+                        </strong>
+                    )}
+                </span>
+            ))}
+        </>
     );
 }
 
-type Pub = (typeof publications)[number];
-
-function PublicationItem({ pub, index }: { pub: Pub; index: number }) {
-    const image = "image" in pub ? pub.image : undefined;
-    const imageAlt = "imageAlt" in pub && pub.imageAlt ? pub.imageAlt : pub.title;
-
+export function Publications() {
     return (
-        <motion.article
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="group relative rounded-xl border border-border bg-card p-6 hover:border-primary/40 hover:shadow-md transition-all"
+        <section
+            id="publications"
+            className="border-t border-border/60 py-14 sm:py-16"
         >
-            <div className="flex items-start gap-4">
-                <span className="cite-num">{index}</span>
-                <div className="flex-1">
-                    {image && (
-                        <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-lg border border-border bg-muted">
-                            <Image
-                                src={image}
-                                alt={imageAlt}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 768px"
-                                className="object-cover"
-                            />
-                        </div>
-                    )}
+            <Container className="max-w-5xl">
+                <SectionHeading>Publications</SectionHeading>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                        {"status" in pub && pub.status && (
-                            <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-accent">
-                                {pub.status}
-                            </span>
-                        )}
-                        <span className="font-mono text-xs text-muted-foreground">
-                            {pub.year}
-                        </span>
-                    </div>
-                    <h4 className="mt-2 font-serif text-lg font-semibold leading-snug">
-                        {pub.title}
-                    </h4>
-                    <p className="mt-1 text-sm text-muted-foreground italic">
-                        {pub.authors}
-                    </p>
-                    <p className="mt-1 text-sm text-foreground/80">{pub.venue}</p>
-                    <p className="mt-3 text-sm text-muted-foreground">{pub.description}</p>
+                <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                    Peer-reviewed articles, conference papers, and manuscripts on
+                    encrypted-traffic analysis, robust learning, and quantum-safe
+                    networking. A complete record is available on{" "}
+                    <a
+                        href={personalInfo.orcidUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-primary hover:underline"
+                    >
+                        ORCID
+                    </a>
+                    .
+                </p>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap gap-1.5">
-                            {pub.tags.map((t) => (
-                                <span
-                                    key={t}
-                                    className="rounded-md bg-muted px-2 py-0.5 text-[11px] text-muted-foreground"
-                                >
-                                    {t}
-                                </span>
-                            ))}
-                        </div>
-                        {pub.url && pub.url !== "#" && (
-                            <a
-                                href={pub.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                <ol className="mt-7 space-y-7">
+                    {publications.map((pub, index) => {
+                        const published = pub.status
+                            .toLowerCase()
+                            .includes("published");
+                        return (
+                            <motion.li
+                                key={pub.title}
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{
+                                    duration: 0.3,
+                                    delay: Math.min(index * 0.03, 0.2),
+                                }}
+                                className="grid gap-x-4 gap-y-1 sm:grid-cols-[2rem_1fr]"
                             >
-                                {pub.url.includes("github.com") ? "View research code" : "View paper"}
-                                <ExternalLink className="h-3 w-3" />
-                            </a>
-                        )}
-                    </div>
+                                <span className="font-mono text-sm leading-6 text-primary/80">
+                                    [{index + 1}]
+                                </span>
+
+                                <div>
+                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                        <span
+                                            className={`font-mono text-[10px] uppercase tracking-wider ${
+                                                published
+                                                    ? "text-primary"
+                                                    : "text-accent"
+                                            }`}
+                                        >
+                                            {pub.status}
+                                        </span>
+                                        <span className="font-mono text-xs text-muted-foreground">
+                                            {pub.year}
+                                        </span>
+                                    </div>
+
+                                    <h3 className="mt-1 font-serif text-[17px] font-semibold leading-snug">
+                                        {pub.url && pub.url !== "#" ? (
+                                            <a
+                                                href={pub.url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="hover:text-primary hover:underline"
+                                            >
+                                                {pub.title}
+                                            </a>
+                                        ) : (
+                                            pub.title
+                                        )}
+                                    </h3>
+
+                                    <p className="mt-1 text-sm text-muted-foreground">
+                                        <Authors authors={pub.authors} />
+                                    </p>
+                                    <p className="text-sm italic text-foreground/65">
+                                        {pub.venue}
+                                    </p>
+
+                                    <div className="mt-2 flex flex-wrap items-center gap-4 text-xs">
+                                        {pub.url && pub.url !== "#" && (
+                                            <a
+                                                href={pub.url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="inline-flex items-center gap-1 text-primary hover:underline"
+                                            >
+                                                {pub.url.includes("doi.org")
+                                                    ? "DOI"
+                                                    : "Paper"}
+                                                <ExternalLink className="h-3 w-3" />
+                                            </a>
+                                        )}
+                                    </div>
+
+                                    <details className="group mt-2">
+                                        <summary className="inline-flex cursor-pointer list-none font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary">
+                                            Abstract
+                                        </summary>
+                                        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                                            {pub.description}
+                                        </p>
+                                    </details>
+                                </div>
+                            </motion.li>
+                        );
+                    })}
+                </ol>
+
+                <div className="mt-9 border-t border-border/60 pt-6">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                        Patent
+                    </p>
+                    {patents.map((patent) => (
+                        <div key={patent.title} className="mt-2">
+                            <h3 className="font-serif text-[17px] font-semibold leading-snug">
+                                {patent.title}
+                            </h3>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                                {patent.inventor} · {patent.status} · {patent.year}
+                            </p>
+                            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                                {patent.description}
+                            </p>
+                        </div>
+                    ))}
                 </div>
-            </div>
-        </motion.article>
+            </Container>
+        </section>
     );
 }

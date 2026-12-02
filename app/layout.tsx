@@ -4,33 +4,56 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { cn } from "@/lib/utils";
+import { siteUrl } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const serif = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-source-serif",
   weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Muntakimur Rahaman | AI Lead, Data Science & Quantum-Safe Research",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Muntakimur Rahaman — AI & Cybersecurity Researcher",
+    template: "%s | Muntakimur Rahaman",
+  },
   description:
-    "AI and technical lead with 6+ years in applied data science. Research at Multimedia University spans robust learning, operations research and quantum-safe networking.",
+    "Muntakimur Rahaman is a graduate researcher in cybersecurity and networking at Multimedia University, working on AI-enabled cyber-physical systems security, privacy-preserving network monitoring, and quantum-safe networking.",
   keywords: [
     "Muntakimur Rahaman",
-    "Muntakim",
-    "AI-Enabled CPS Security",
-    "Privacy-Preserving Network Monitoring",
-    "Anomaly Detection",
-    "Zero-Day Detection",
-    "Post-Quantum Cryptography",
-    "QKD",
-    "O-RAN Security",
-    "Encrypted Traffic Classification",
-    "AI Cybersecurity",
-    "MMU",
-    "Researcher",
+    "AI security",
+    "cybersecurity researcher",
+    "AI-enabled CPS security",
+    "privacy-preserving network monitoring",
+    "encrypted traffic classification",
+    "anomaly detection",
+    "zero-day detection",
+    "post-quantum cryptography",
+    "quantum key distribution",
+    "O-RAN security",
+    "Multimedia University",
+    "PhD applicant",
   ],
+  authors: [{ name: "Muntakimur Rahaman", url: siteUrl }],
+  alternates: {
+    canonical: `${siteUrl}/`,
+  },
+  openGraph: {
+    type: "profile",
+    title: "Muntakimur Rahaman — AI & Cybersecurity Researcher",
+    description:
+      "Research on AI-enabled cyber-physical systems security, privacy-preserving network monitoring, and quantum-safe networking.",
+    url: `${siteUrl}/`,
+    siteName: "Muntakimur Rahaman",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muntakimur Rahaman — AI & Cybersecurity Researcher",
+    description:
+      "Research on AI-enabled cyber-physical systems security, privacy-preserving network monitoring, and quantum-safe networking.",
+  },
 };
 
 export default function RootLayout({
@@ -44,7 +67,6 @@ export default function RootLayout({
         className={cn(
           inter.variable,
           serif.variable,
-          inter.className,
           "min-h-screen flex flex-col antialiased"
         )}
       >

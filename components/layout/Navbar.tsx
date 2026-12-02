@@ -2,25 +2,24 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
+import { personalInfo } from "@/lib/static-data";
 
 const navItems = [
-    { name: "Open To", href: "/#open-to" },
+    { name: "About", href: "/#about" },
     { name: "Research", href: "/#research" },
-    { name: "Innovations", href: "/#innovations" },
+    { name: "News", href: "/#news" },
     { name: "Publications", href: "/#publications" },
-    { name: "Awards", href: "/#awards" },
-    { name: "Events", href: "/#events" },
+    { name: "Software", href: "/#software" },
+    { name: "Service", href: "/#service" },
 ];
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const pathname = usePathname();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 8);
@@ -32,92 +31,78 @@ export function Navbar() {
     return (
         <nav
             className={cn(
-                "sticky top-0 z-50 w-full border-b transition-all",
+                "sticky top-0 z-50 w-full border-b transition-colors",
                 scrolled
-                    ? "border-border/60 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-                    : "border-transparent bg-background/0"
+                    ? "border-border/70 bg-background/90 backdrop-blur"
+                    : "border-transparent bg-background/60 backdrop-blur"
             )}
         >
-            <Container>
-                <div className="flex h-16 items-center justify-between">
-                    <Link
-                        href="/"
-                        className="group flex items-center gap-2"
-                    >
-                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground font-serif text-base font-semibold">
-                            M
+            <Container className="max-w-5xl">
+                <div className="flex h-14 items-center justify-between">
+                    <Link href="/" className="leading-tight">
+                        <span className="font-serif text-sm font-semibold tracking-tight">
+                            {personalInfo.name}
                         </span>
-                        <div className="hidden sm:block leading-tight">
-                            <p className="font-serif text-sm font-semibold tracking-tight">
-                                Muntakimur Rahaman
-                            </p>
-                            <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                                Researcher
-                            </p>
-                        </div>
+                        <span className="ml-2 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:inline">
+                            {personalInfo.roleShort}
+                        </span>
                     </Link>
 
-                    {/* Desktop Nav */}
-                    <div className="hidden md:flex md:items-center md:gap-1">
+                    <div className="hidden items-center gap-5 md:flex">
                         {navItems.map((item) => (
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className={cn(
-                                    "rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary/5 hover:text-primary",
-                                    pathname === item.href
-                                        ? "text-primary"
-                                        : "text-muted-foreground"
-                                )}
+                                className="text-[13px] font-medium text-muted-foreground transition-colors hover:text-primary"
                             >
                                 {item.name}
                             </Link>
                         ))}
                         <a
-                            href="mailto:muntakim.cse@gmail.com"
-                            className="ml-2 inline-flex h-9 items-center rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition-all hover:shadow-md hover:shadow-primary/20"
+                            href={personalInfo.cv}
+                            download
+                            className="text-[13px] font-medium text-primary hover:underline"
                         >
-                            Get in touch
+                            CV
                         </a>
                     </div>
 
-                    {/* Mobile Menu Button */}
                     <button
                         className="md:hidden"
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Toggle menu"
                     >
-                        {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                        {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                     </button>
                 </div>
             </Container>
 
-            {/* Mobile Nav */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden border-b bg-background"
+                        className="overflow-hidden border-t border-border bg-background md:hidden"
                     >
-                        <Container className="py-4 space-y-2">
+                        <Container className="space-y-1 py-3">
                             {navItems.map((item) => (
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-primary/5 hover:text-primary"
+                                    className="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
                                     onClick={() => setIsOpen(false)}
                                 >
                                     {item.name}
                                 </Link>
                             ))}
                             <a
-                                href="mailto:muntakim.cse@gmail.com"
-                                className="block rounded-md bg-primary px-3 py-2 text-center text-sm font-medium text-primary-foreground"
+                                href={personalInfo.cv}
+                                download
+                                className="block rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-muted"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Get in touch
+                                Download CV
                             </a>
                         </Container>
                     </motion.div>

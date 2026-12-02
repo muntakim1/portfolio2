@@ -1,177 +1,106 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, MapPin, Mail, Medal, Sparkles } from "lucide-react";
+import { ArrowDownToLine, MapPin, Mail } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
-import { personalInfo, publications, innovations } from "@/lib/static-data";
-
-const badges = [
-    "AI-Enabled CPS Security",
-    "Operations Research",
-    "TrafficMAML",
-    "QKD Studio",
-    "Safe RL & Optimization",
-    "Production ML at Scale",
-];
+import { personalInfo } from "@/lib/static-data";
+import { basePath } from "@/lib/site";
 
 export function Hero() {
     return (
-        <section className="relative overflow-hidden paper-bg">
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-background" />
-            <div className="absolute -top-32 right-0 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(var(--primary-rgb),0.18),transparent)] blur-3xl" />
-            <div className="absolute -bottom-40 left-0 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(var(--accent-rgb),0.14),transparent)] blur-3xl" />
-
-            <Container>
-                <div className="grid items-center gap-12 py-16 md:grid-cols-[1.4fr_1fr] md:py-24 lg:py-32">
-                    {/* Left: identity + research statement */}
+        <section id="about" className="pt-10 pb-14 sm:pt-16 sm:pb-20">
+            <Container className="max-w-5xl">
+                <div className="grid gap-10 md:grid-cols-[1fr_15rem] md:items-start md:gap-14">
                     <motion.div
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
                     >
-                        <div className="mb-4 inline-flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                                Researcher · MMU FAIE
-                            </span>
-                            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-accent">
-                                AI / Technical Lead · 6+ yrs
-                            </span>
-                        </div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                            {personalInfo.roleShort}
+                        </p>
 
-                        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+                        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
                             {personalInfo.name}
                         </h1>
 
-                        <p className="mt-4 text-lg text-muted-foreground sm:text-xl md:text-2xl">
-                            Building <span className="text-foreground font-medium">applied AI and decision systems</span> for industrial operations and enterprise workflows. Researching <span className="text-foreground font-medium">robust learning, safe optimization and quantum-safe networks</span> at Multimedia University, alongside AI and technical leadership at Orbix.
+                        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+                            {personalInfo.role}
+                            <br />
+                            <span className="text-foreground/80">
+                                {personalInfo.affiliation}
+                            </span>
                         </p>
 
-                        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                            <span className="inline-flex items-center gap-1.5">
-                                <MapPin className="h-4 w-4 text-primary" />
-                                {personalInfo.location}
-                            </span>
-                            <span className="text-border">·</span>
-                            <a
-                                href={`mailto:${personalInfo.email}`}
-                                className="inline-flex items-center gap-1.5 hover:text-primary"
-                            >
-                                <Mail className="h-4 w-4" />
-                                {personalInfo.email}
-                            </a>
-                            <span className="text-border">·</span>
-                            <a
-                                href={personalInfo.orcidUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="font-mono text-xs hover:text-primary"
-                            >
-                                ORCID {personalInfo.orcid}
-                            </a>
-                        </div>
-
-                        <div className="mt-6 flex flex-wrap gap-2">
-                            {badges.map((b) => (
-                                <span
-                                    key={b}
-                                    className="rounded-md border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground"
+                        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                            {personalInfo.socials.map((social) => (
+                                <a
+                                    key={social.name}
+                                    href={social.href}
+                                    target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                                    rel={social.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                                    className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
                                 >
-                                    {b}
-                                </span>
+                                    <social.icon className="h-3.5 w-3.5" />
+                                    {social.name}
+                                </a>
                             ))}
                         </div>
 
-                        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <div className="mt-7 space-y-4 text-[15px] leading-relaxed text-foreground/85">
+                            {personalInfo.bio.map((paragraph) => (
+                                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                            ))}
+                        </div>
+
+                        <div className="mt-7 border-l-2 border-primary/70 bg-primary/5 px-4 py-3">
+                            <p className="text-sm leading-relaxed text-foreground/80">
+                                {personalInfo.availability}
+                            </p>
+                        </div>
+
+                        <div className="mt-7 flex flex-wrap items-center gap-3">
                             <a
                                 href={personalInfo.cv}
                                 download
-                                className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:-translate-y-0.5"
+                                className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                             >
-                                <Download className="h-4 w-4" />
+                                <ArrowDownToLine className="h-4 w-4" />
                                 Download CV
                             </a>
                             <a
-                                href="#open-to"
-                                className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg border-2 border-primary/20 bg-background px-6 text-sm font-medium hover:border-primary/40 hover:bg-primary/5"
+                                href={`mailto:${personalInfo.email}`}
+                                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary"
                             >
-                                Profile Fit
-                                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                <Mail className="h-4 w-4" />
+                                Email me
                             </a>
                         </div>
                     </motion.div>
 
-                    {/* Right: portrait + award highlight + stat strip */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
+                        initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="relative mx-auto w-full max-w-sm"
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                        className="mx-auto w-full max-w-[15rem] md:mx-0"
                     >
-                        {/* Portrait */}
-                        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-primary/10">
+                        <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-muted">
                             <Image
-                                src={personalInfo.image}
+                                src={`${basePath}${personalInfo.image}`}
                                 alt={personalInfo.name}
                                 fill
-                                sizes="(max-width: 768px) 100vw, 400px"
+                                sizes="240px"
                                 className="object-cover"
                                 priority
                             />
-
-                            {/* Top affiliation pill — small, clean, doesn't fight the photo */}
-                            <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest text-white backdrop-blur-md">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                                MMU · FAIE
-                            </div>
                         </div>
-
-                        {/* Award highlight — gold-toned card with proper visual weight */}
-                        <motion.a
-                            href="#awards"
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.3 }}
-                            className="group mt-5 flex items-center gap-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/15 via-amber-400/8 to-orange-500/10 p-4 shadow-lg shadow-amber-500/10 transition-all hover:shadow-xl hover:-translate-y-0.5"
-                        >
-                            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/30">
-                                <Medal className="h-7 w-7 drop-shadow" />
-                                <Sparkles className="absolute -right-1 -top-1 h-4 w-4 text-amber-200 animate-pulse" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <p className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-300">
-                                    Latest Recognition
-                                </p>
-                                <p className="font-serif text-base font-semibold leading-tight mt-0.5">
-                                    Gold Medal — ITEX 2026
-                                </p>
-                                <p className="mt-0.5 text-xs text-muted-foreground truncate">
-                                    PQC + QKD orchestration · Kuala Lumpur
-                                </p>
-                            </div>
-                            <ArrowRight className="h-4 w-4 text-amber-700/70 dark:text-amber-300/70 transition-transform group-hover:translate-x-1" />
-                        </motion.a>
-
-                        {/* Stat strip */}
-                        <div className="mt-3 grid grid-cols-3 gap-2">
-                            {[
-                                { v: String(publications.filter((p) => p.type !== "manuscript").length), l: "Published" },
-                                { v: String(innovations.length), l: "Innovations" },
-                                { v: "6+", l: "Years in AI" },
-                            ].map((s) => (
-                                <div
-                                    key={s.l}
-                                    className="rounded-xl border border-border bg-card px-3 py-2 text-center"
-                                >
-                                    <p className="font-serif text-lg font-semibold leading-none">
-                                        {s.v}
-                                    </p>
-                                    <p className="mt-1 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                                        {s.l}
-                                    </p>
-                                </div>
-                            ))}
+                        <div className="mt-3 space-y-1 text-xs text-muted-foreground">
+                            <p className="inline-flex items-center gap-1.5">
+                                <MapPin className="h-3 w-3" />
+                                {personalInfo.location}
+                            </p>
+                            <p className="font-mono">{personalInfo.email}</p>
                         </div>
                     </motion.div>
                 </div>
